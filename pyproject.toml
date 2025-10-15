@@ -1,0 +1,45 @@
+[project]
+name = "job-app"
+version = "0.1.0"
+description = "MVP for job search & application with modular API/worker/UI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.8",
+  "pydantic-settings>=2.4",
+  "sqlalchemy>=2.0",
+  "alembic>=1.13",
+  "asyncpg>=0.29",
+  "psycopg[binary,pool]>=3.2",
+  "httpx>=0.27",
+  "tenacity>=9.0",
+  "structlog>=24.1",
+  "python-json-logger>=2.0",
+  "redis>=5.0",
+  "celery[redis]>=5.4",
+  "pgvector>=0.2.5",
+  "sentry-sdk[fastapi]>=2.14",
+  "stripe>=10.0",
+  "python-dotenv>=1.0",
+  "fastapi-limiter>=0.1.6",
+  "orjson>=3.10",
+  "typing-extensions>=4.12",
+  "streamlit>=1.38",
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.6", "mypy>=1.11", "pre-commit>=3.8", "anyio>=4.4"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+ignore_missing_imports = true
